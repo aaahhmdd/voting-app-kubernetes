@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: db
+  labels:
+    app: db
+    type: backend
+spec:
+  template:
+    metadata:
+      labels:
+        app: db
+        type: backend
+    spec:
+      containers:
+        - name: db-container
+          image: postgres:15-alpine
+          env:
+            - name: POSTGRES_HOST_AUTH_METHOD
+              value: trust
+          volumeMounts:
+            - name: db-data
+              mountPath: /var/lib/postgresql/data
+      volumes:
+        - name: db-data
+          emptyDir: {}
+  selector:
+    matchLabels:
+      app: db
+      type: backend
+  replicas: 1

@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vote
+  labels:
+    app: vote
+    type: frontend
+spec:
+  template:
+    metadata:
+      labels:
+        app: vote
+        type: frontend
+    spec:
+      containers:
+        - name: vote-container
+          image: dockersamples/examplevotingapp_vote
+  selector:
+    matchLabels:
+      app: vote
+  replicas: 1

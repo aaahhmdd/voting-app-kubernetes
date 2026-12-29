@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: result
+  labels:
+    app: result
+    type: frontend
+spec:
+  template:
+    metadata:
+      labels:
+        app: result
+        type: frontend
+    spec:
+      containers:
+        - name: result-container
+          image: dockersamples/examplevotingapp_result
+  selector:
+    matchLabels:
+      app: result
+      type: frontend
+  replicas: 1
